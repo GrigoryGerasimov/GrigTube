@@ -1,19 +1,20 @@
 <?php
 
 use yii\helpers\Html;
+use yii\bootstrap5\ActiveForm;
 
 /** @var yii\web\View $this */
 /** @var common\models\Video $model */
 
-$this->title = 'Create Video';
-$this->params['breadcrumbs'][] = ['label' => 'Videos', 'url' => ['index']];
+$this->title = 'Crear vídeo';
+$this->params['breadcrumbs'][] = ['label' => 'Vídeos', 'url' => ['index']];
 $this->params['breadcrumbs'][] = $this->title;
 ?>
 <div class="video-create">
 
     <h1><?= Html::encode($this->title) ?></h1>
     
-    <div>
+    <div class="d-flex flex-column justify-content-center align-items-center">
     
         <div class="upload-icon">
             <i class="fa-solid fa-upload"></i>    
@@ -21,12 +22,21 @@ $this->params['breadcrumbs'][] = $this->title;
     
         <p>Arrastra y suelta un archivo que quieras subir</p>
     
-        <small class="text-muted">Tu video quedará privado hasta que lo publiques</small>
+        <p class="text-muted mt-1">Tu video quedará privado hasta que lo publiques</p>
         
-        <button class="btn btn-primary btn-file">
+        <?php ActiveForm::begin([
+            'options' => [
+                'id' => 'fileForm',
+                'enctype' => 'multipart/form-data'
+            ]
+        ]) ?>
+        
+        <button class="btn btn-primary btn-file mt-4">
             Elige el archivo
-            <input type="file" id="videoUpload" name="video"/>
+            <input type="file" id="videoFile" name="video"/>
         </button>
+        
+        <?php ActiveForm::end() ?>
     
     </div>
 

@@ -5,6 +5,7 @@ declare(strict_types=1);
 /** @var yii\web\View $this */
 
 use backend\assets\AppAsset;
+use backend\assets\ModuleAsset;
 
 AppAsset::register($this);
 
@@ -48,3 +49,4 @@ $this->registerLinkTag(
         'href' => 'https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.min.css'
     ]
 );
+ModuleAsset::register($this);
