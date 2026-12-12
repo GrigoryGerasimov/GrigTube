@@ -3,6 +3,7 @@
 namespace common\models;
 
 use Yii;
+use yii\helpers\FileHelper;
 
 /**
  * This is the model class for table "video".
@@ -22,7 +23,7 @@ use Yii;
  */
 class Video extends \yii\db\ActiveRecord
 {
-
+    public $video;
 
     /**
      * {@inheritdoc}
@@ -85,6 +86,28 @@ class Video extends \yii\db\ActiveRecord
     public static function find()
     {
         return new \common\models\query\VideoQuery(get_called_class());
+    }
+    
+    public function save($runValidation = true, $attributeNames = null)
+    {
+        $isInsert = $this->isNewRecord;
+        if ($isInsert) {
+            $this->video_id = Yii::$app->security->generateRandomString(15);
+            $this->title = $this->video_name = $this->video->name;
+        }
+        $saved = parent::save($runValidation, $attributeNames);
+        if (!$saved) {
+            return false;
+        }
+        if ($isInsert) {
+            $videoPath = Yii::getAlias('@frontend/web/storage/videos/' . $this->video_id . 'mp4');
+            $fileDirectory = dirname($videoPath);
+            if (!is_dir($fileDirectory)) {
+                FileHelper::createDirectory($fileDirectory, 0775, true);
+            }
+            $this->video->saveAs($videoPath);
+        }
+        return true;
     }
 
 }
