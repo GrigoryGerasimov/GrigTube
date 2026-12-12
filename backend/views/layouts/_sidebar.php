@@ -18,7 +18,7 @@ echo Nav::widget([
             'url' => ['/site/index']
         ],
         [
-            'label' => 'Videos',
+            'label' => 'Vídeos',
             'url' => ['/video/index']
         ]
     ]
