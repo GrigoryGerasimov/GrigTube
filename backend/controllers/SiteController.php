@@ -75,6 +75,8 @@ class SiteController extends Controller
      */
     public function actionLogin(): string|Response
     {
+        $this->layout = 'auth';
+        
         if (!Yii::$app->user->isGuest) {
             return $this->goHome();
         }
