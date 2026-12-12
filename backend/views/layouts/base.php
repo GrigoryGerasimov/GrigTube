@@ -5,8 +5,6 @@ declare(strict_types=1);
 /** @var yii\web\View $this */
 /** @var string $content */
 
-use common\widgets\Alert;
-use yii\bootstrap5\Breadcrumbs;
 use yii\helpers\Html;
 
 $this->render('_head');

@@ -7,7 +7,6 @@ declare(strict_types=1);
 
 use common\widgets\Alert;
 use yii\bootstrap5\Breadcrumbs;
-use yii\helpers\Html;
 
 $this->beginContent('@backend/views/layouts/base.php');
 
