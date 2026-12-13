@@ -44,6 +44,7 @@ return [
             'enablePrettyUrl' => true,
             'showScriptName' => false,
             'rules' => [
+                'video/update/<video_id:[\w-]+>' => 'video/update'
             ],
         ],
         'assetManager' => [

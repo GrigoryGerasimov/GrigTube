@@ -9,33 +9,55 @@ use yii\bootstrap5\ActiveForm;
 ?>
 
 <div class="video-form">
+    <div class="row">
+        <div class="col-sm-8">
+        
+        <?php $form = ActiveForm::begin([
+            'options' => [
+                'enctype' => 'multipart/form-data'
+            ]
+        ]); ?>
+        
+        <?= $form->errorSummary($model) ?>
+        
+        <?= $form->field($model, 'title')->textInput(['maxlength' => true]) ?>
+        
+        <?= $form->field($model, 'description')->textarea(['rows' => 6]) ?>
+        
+        <div class="form-group mb-3">
+            <Label class="form-label"><?= $model->getAttributeLabel('thumbnail') ?></Label>
+            <div class="custom-file">
+                <input type="file" class="form-control" id="thumbnail" name="thumbnail"/>
+            </div>
+        </div>
+        
+        
+        <?= $form->field($model, 'tags')->textInput(['maxlength' => true]) ?>
+        
+        <div class="col-sm-4">
+        
+            <div class="embed-responsive embed-responsive-16by9 mb-3">
+                <video class="w-100 embed-responsive-item" src=<?= $model->getVideoLink() ?> poster=<?= $model->getThumbnailLink() ?> controls></video>
+            </div>
 
-    <?php $form = ActiveForm::begin(); ?>
-
-    <?= $form->field($model, 'video_id')->textInput(['maxlength' => true]) ?>
-
-    <?= $form->field($model, 'title')->textInput(['maxlength' => true]) ?>
-
-    <?= $form->field($model, 'description')->textarea(['rows' => 6]) ?>
-
-    <?= $form->field($model, 'tags')->textInput(['maxlength' => true]) ?>
-
-    <?= $form->field($model, 'status')->textInput() ?>
-
-    <?= $form->field($model, 'has_thumbnail')->textInput() ?>
-
-    <?= $form->field($model, 'video_name')->textInput(['maxlength' => true]) ?>
-
-    <?= $form->field($model, 'created_at')->textInput() ?>
-
-    <?= $form->field($model, 'modified_at')->textInput() ?>
-
-    <?= $form->field($model, 'created_by')->textInput() ?>
-
+            <div class="text-muted mb-3">Video Link</div>
+            
+            <p><a href=<?= $model->getVideoLink() ?>>Ver vídeo aquí</a></p>
+            
+            <div class="text-muted mb-3">Video Name</div>
+            
+            <p><?= $model->video_name ?></p>
+            
+            <?= $form->field($model, 'status')->dropDownList($model->getStatusLabels()) ?>
+        </div>
+        
+    </div>
+    
     <div class="form-group">
         <?= Html::submitButton('Save', ['class' => 'btn btn-success']) ?>
     </div>
+            
+        <?php ActiveForm::end(); ?>
 
-    <?php ActiveForm::end(); ?>
-
+    </div>
 </div>
