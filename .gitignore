@@ -50,3 +50,6 @@ phpunit.phar
 /backend/web/index.php
 /backend/web/index-test.php
 /backend/web/robots.txt
+
+# ignore frontend web storage folder (because of large-sized media files)
+/frontend/web/storage
