@@ -11,7 +11,7 @@ use yii\helpers\Html;
 $items = [
     [
         'label' => 'Crear',
-        'url' => ['/site/index'],
+        'url' => ['/video/create'],
     ],
     [
         'label' => 'Iniciar sesión',

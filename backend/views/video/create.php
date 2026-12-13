@@ -24,12 +24,14 @@ $this->params['breadcrumbs'][] = $this->title;
     
         <p class="text-muted mt-1">Tu video quedará privado hasta que lo publiques</p>
         
-        <?php ActiveForm::begin([
+        <?php $form = ActiveForm::begin([
             'options' => [
                 'id' => 'fileForm',
                 'enctype' => 'multipart/form-data'
             ]
         ]) ?>
+        
+        <?= $form->errorSummary($model) ?>
         
         <button class="btn btn-primary btn-file mt-4">
             Elige el archivo
