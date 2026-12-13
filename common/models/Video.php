@@ -158,21 +158,21 @@ class Video extends \yii\db\ActiveRecord
     
     public function getVideoPath()
     {
-        return Yii::getAlias('@frontend/web/storage/videos/' . $this->video_id . VideoExtEnum::MP4->value);
+        return Yii::getAlias('@frontend/web/storage/videos/' . $this->video_id . '.' . VideoExtEnum::MP4->value);
     }
     
     public function getThumbnailPath()
     {
-        return Yii::getAlias('@frontend/web/storage/thumbs/' . $this->video_id . VideoExtEnum::JPG->value);
+        return Yii::getAlias('@frontend/web/storage/thumbs/' . $this->video_id . '.' . VideoExtEnum::JPG->value);
     }
     
     public function getVideoLink()
     {
-        return Yii::$app->params['frontendUrl'] . 'storage/videos/' . $this->video_id . VideoExtEnum::MP4->value;
+        return Yii::$app->params['frontendUrl'] . 'storage/videos/' . $this->video_id . '.' . VideoExtEnum::MP4->value;
     }
 
     public function getThumbnailLink()
     {
-        return $this->has_thumbnail ? Yii::$app->params['frontendUrl'] . 'storage/thumbs/' . $this->video_id . VideoExtEnum::JPG->value : '';
+        return $this->has_thumbnail ? Yii::$app->params['frontendUrl'] . 'storage/thumbs/' . $this->video_id . '.' . VideoExtEnum::JPG->value : $this->getVideoLink();
     }
 }
