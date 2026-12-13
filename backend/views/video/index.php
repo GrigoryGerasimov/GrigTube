@@ -26,15 +26,18 @@ $this->params['breadcrumbs'][] = $this->title;
         'columns' => [
             ['class' => 'yii\grid\SerialColumn'],
 
-            'video_id',
-            'title',
-            'description:ntext',
-            'tags',
-            'status',
+            [
+                'attribute' => 'title',
+                'content' => fn ($model) => $this->render('_video_item', ['model' => $model])
+            ],
+            [
+                'attribute' => 'status',
+                'content' => fn ($model) => $model->getStatusLabels()[$model->status]
+            ],
             //'has_thumbnail',
             //'video_name',
-            //'created_at',
-            //'modified_at',
+            'created_at:datetime',
+            'modified_at:datetime',
             //'created_by',
             [
                 'class' => ActionColumn::className(),
